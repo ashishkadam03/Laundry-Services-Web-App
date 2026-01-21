@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="resources/css/style.css">
+    <link rel="stylesheet" href="resources/css/queries.css">
+    <link rel="stylesheet" href="venders/css/normalize.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Laundry-services</title>
+</head>
+
+<body>
+
+    <!-- header -->
+    <header class="header" data-aos="fade-in" data-aos-duration="1000">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                <div class="logo">Laundry Services</div>
+
+                <!-- Menu -->
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+
+                <!-- Register Button -->
+                <a href="#" class="btn primary-btn">Register</a>
+
+                <!-- Hamburger -->
+                <div class="menu-toggle" id="menuToggle">
+                    ☰
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- hero -->
+    <section class="hero" data-aos="fade-in" data-aos-duration="1000">
+        <div class="hero-container">
+
+            <!-- Left Content -->
+            <div class="hero-text">
+                <h1>
+                    Revitalize Your <br>
+                    Clothes with Expert <br>
+                    <span>Laundry Services!</span>
+                </h1>
+
+                <p>
+                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                    Mollitia rerum.
+                </p>
+
+                <a href="#" class="hero-btn">Book a service today!</a>
+            </div>
+
+            <!-- Right Image -->
+            <div class="hero-image">
+                <img src="resources/assets/background.png" alt="Laundry Service">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- achievements -->
+    <section class="achievements" data-aos="fade-in" data-aos-duration="1000">
+        <div class="achievements-container">
+
+            <!-- Title -->
+            <div class="achievement-title">
+                <h1>Our Achievement</h1>
+            </div>
+
+            <!-- Stats -->
+            <div class="achievement-stats">
+                <div class="stat-box">
+                    <h2>15+</h2>
+                    <p>Laundry Services</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>240+</h2>
+                    <p>Happy Customers</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>2+ Yrs</h2>
+                    <p>Experience</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- service-overview -->
+    <section class="service-overview" data-aos="fade-in" data-aos-duration="1000">
+
+        <!-- LEFT -->
+        <div class="card left">
+            <h2>Our Services</h2>
+            <p>Click on Add Item to add services to your cart</p>
+
+            <div class="service">
+                <div>
+                    <div class="service-name">Dry Cleaning</div>
+                    <div class="price">₹200</div>
+                </div>
+                <div>
+                    <button class="btn add" onclick="addItem('Dry Cleaning',200)">Add Item</button>
+                    <button class="btn remove" onclick="removeItem('Dry Cleaning',200)">Remove</button>
+                </div>
+            </div>
+
+            <div class="service">
+                <div>
+                    <div class="service-name">Wash & Fold</div>
+                    <div class="price">₹100</div>
+                </div>
+                <div>
+                    <button class="btn add" onclick="addItem('Wash & Fold',100)">Add Item</button>
+                    <button class="btn remove" onclick="removeItem('Wash & Fold',100)">Remove</button>
+                </div>
+            </div>
+
+            <div class="service">
+                <div>
+                    <div class="service-name">Ironing</div>
+                    <div class="price">₹30</div>
+                </div>
+                <div>
+                    <button class="btn add" onclick="addItem('Ironing',30)">Add Item</button>
+                    <button class="btn remove" onclick="removeItem('Ironing',30)">Remove</button>
+                </div>
+            </div>
+
+            <div class="service">
+                <div>
+                    <div class="service-name">Leather & Suede Cleaning</div>
+                    <div class="price">₹999</div>
+                </div>
+                <div>
+                    <button class="btn add" onclick="addItem('Leather & Suede Cleaning',999)">Add Item</button>
+                    <button class="btn remove" onclick="removeItem('Leather & Suede Cleaning',999)">Remove</button>
+                </div>
+            </div>
+
+            <div class="info">ℹ Add items to the cart and book now</div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="card right">
+
+            <div class="added-items">
+                <h3>Added Items</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Service</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartBody">
+                        <tr>
+                            <td colspan="3" class="empty">No items added</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="total">
+                    Total Amount: ₹<span id="total">0</span>
+                </div>
+            </div>
+
+            <div class="book-now">
+                <h3>Book Now</h3>
+                <input type="text" id="name" placeholder="Full Name">
+                <input type="email" id="email" placeholder="Email ID">
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <button class="book-btn" onclick="bookNow()">Book Now</button>
+                <p id="successMsg"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QUALITY SECTION -->
+    <section class="quality-description" data-aos="fade-in" data-aos-duration="1000">
+        <div class="quality-container">
+
+            <div class="quality-box">
+                <i class="fa-solid fa-truck"></i>
+                <h3>Premium Services</h3>
+                <p>Lorem ipsum dolor sit amet,<br>
+                    consectetur adipisicing elit.<br>
+                    Ducimus, adipisci.</p>
+            </div>
+
+            <div class="quality-box">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Quick Support</h3>
+                <p>Lorem ipsum dolor sit amet,<br>
+                    consectetur adipisicing elit.<br>
+                    Ducimus, adipisci.</p>
+            </div>
+
+            <div class="quality-box">
+                <i class="fa-solid fa-cash-register"></i>
+                <h3>Hassle Free Delivery</h3>
+                <p>Lorem ipsum dolor sit amet,<br>
+                    consectetur adipisicing elit.<br>
+                    Ducimus, adipisci.</p>
+            </div>
+
+            <div class="quality-box">
+                <i class="fa-solid fa-user"></i>
+                <h3>Affordable Price</h3>
+                <p>Lorem ipsum dolor sit amet,<br>
+                    consectetur adipisicing elit.<br>
+                    Ducimus, adipisci.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-subscription" data-aos="fade-in" data-aos-duration="1000">
+        <div class="newsletter-container">
+
+            <div class="newsletter-text">
+                <h1>Subscription to our<br>newsletter.</h1>
+            </div>
+
+            <form class="newsletter-form">
+                <input type="text" placeholder="Full name" required>
+                <input type="email" placeholder="Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer id="footer" class="footer" data-aos="fade-in" data-aos-duration="1000">
+        <div class="footer-container">
+
+            <!-- Brand -->
+            <div class="footer-box">
+                <h1 class="logo">Laundry Services</h1>
+                <p><strong>About us</strong></p>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </div>
+
+            <!-- Important Links -->
+            <div class="footer-box">
+                <h4>Important Links</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of use</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-box">
+                <h4>Contact</h4>
+                <ul>
+                    <li>About us</li>
+                    <li>+91 93216 12345</li>
+                </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-box">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-google"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="resources/js/script.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Add smooth scrolling to all links
+            $("a").on('click', function (event) {
+
+                // Make sure this.hash has a value before overriding default behavior
+                if (this.hash !== "") {
+                    // Prevent default anchor click behavior
+                    event.preventDefault();
+
+                    // Store hash
+                    var hash = this.hash;
+
+                    // Using jQuery's animate() method to add smooth page scroll
+                    // The optional number (800) specifies the number of milliseconds it takes to scroll to the specified area
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top
+                    }, 800, function () {
+
+                        // Add hash (#) to URL when done scrolling (default click behavior)
+                        window.location.hash = hash;
+                    });
+                } // End if
+            });
+        });
+    </script>
+
+</body>
+
+</html>
